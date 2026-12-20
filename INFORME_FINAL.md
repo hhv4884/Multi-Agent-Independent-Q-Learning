@@ -388,7 +388,7 @@ Los resultados muestran que en los tres escenarios predomina la selección de la
 
 Estos resultados son coherentes con la estructura del dilema del prisionero, en el que la defección constituye una estrategia dominante y (D,D) es el único equilibrio de Nash. Sin embargo, la comunicación parece reducir ligeramente la tendencia individual a desertar y aumentar levemente la tendencia a la cooperación pero de manera tan leve que no consigue cambiar la acción predominante.
 
-![Frecuencia de acciones](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_action_frequencies.png)
+![Frecuencia de selección de acciones](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_action_frequencies.png)
 
 ### 7.1.2. Evolución de la frecuencia de selección de acciones
 
@@ -396,11 +396,13 @@ En los tres escenarios de comunicación se observa un incremento rápido de la f
 
 Los resultados casi idénticos para ambos agentes, lo que refleja una tendencia común hacia la selección de la defección, independientemente del escenario de comunicación y se mantiene coherente con la estructura del juego estudiado cuyo único equilibrio de Nash es el perfil \((D,D)\). No obstante, como las frecuencias individuales no permiten determinar directamente la frecuencia con la que ambos agentes seleccionan simultáneamente dicho equilibrio se ha complementado esta gráfica con otra del análisis de los perfiles de acción conjunta y de la tasa de convergencia sostenida para evaluar la coordinación y la convergencia al equilibrio de Nash.
 
+![Evolución de la frecuencia de selección de acciones](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_action_frequency_evolution.png)
 
 #### 7.1.3. Tasa de convergencia
 
 Se puede ver como el escenario sin comunicación obtiene los mejores resultados durante el entrenamiento y la evaluación, seguido del escenario de comunicación de acciones y del de comunicación de observaciones. Esta última presenta la menor tasa de convergencia durante el entrenamiento, lo que puede refuerza la idea de que disponer de más información no garantiza un aprendizaje más eficiente. De esta gráfica también destacan la mejora de los escenarios durante la evaluación, lo cual puede estar relacionado con la desactivación de la exploración, permitiendo así observar las políticas aprendidas sin introducir nuevas acciones exploratorias y valorar si las políticas obtenidas durante el entrenamiento mantienen un comportamiento estable sin la influencia de la exploración.
 
+![Tasa de convergencia](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_convergence.png)
 
 #### 7.1.4. Tiempo medio de convergencia
 
@@ -409,6 +411,8 @@ Según los resultados obtenidos, el que tarda menos tiempo en converger es el es
 Una posible explicación es que, sin comunicación, los agentes trabajan con un único estado de observación a diferencia de las otras dos situaciones con las que cuenta con el estado anterior elegido del otro agente o con la recompensa ganada de la ronda anterior, amplicando así el espacio de estados haciendo que los agentes deben aprender valores Q asociados a diferentes situaciones y haciendo que las experiencias se repartan entre más estados y realentice la estimación de sus valores.
 
 En el caso de la evaluación, independientemente del escenario de comunicación en el que se encuentren los agentes, los tiempos de convergencia son prácticamente nulos indicando que las políticas aprendidas durante el entrenamiento ya generan un comportamiento estable desde las primeras rondas de evaluación, según el criterio de convergencia utilizado.
+
+![Tiempo medio de convergencia](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_convergence_time.png)
 
 #### 7.1.5. Distribución de perfiles de acción conjunta
 
@@ -423,9 +427,13 @@ Y, en el otro caso de comunicación, la primera gráfica que se ha observado en 
 
 Por lo tanto, estas distribuciones muestran que la comunicación modifica las frecuencias de las acciones individuales, pero sus efectos sobre la coordinación hacia (C,C) son más limitados ya que la cooperación individual no implica necesariamente coordinación entre agentes.
 
+![Distribución de perfiles de acción conjunta](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_join_action_distribution.png)
+
 #### 7.1.6. Frecuencia de selección del equilibrio de Nash
 
 Esta gráfica es más útil en juegos donde existen dos equilibrios de Nash, como por ejemplor el otro juego estudiado en este trabajo, la caza del ciervo. Al tratarse del único equilibrio de Nash del Dilema del Prisionero, todos los episodios que cumplen el criterio de convergencia lo hacen necesariamente hacia el perfil \((D,D)\). Por tanto, esta gráfica permite comparar qué proporción de ejecuciones consigue alcanzar de forma sostenida dicho equilibrio en cada uno de los escenarios: sin comunicación, con comunicación de acciones y con comunicación de observaciones.
+
+![Frecuencia de selección del equilibrio de Nash](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_nash_equilibria.png)
 
 #### 7.1.7. Estabilidad del comportamiento
 
@@ -433,12 +441,15 @@ Los valores son bajos en todos los escenarios, lo que indica que las frecuencias
 
 Estos resultados son coherentes con los resultados obtenidos de la gráfica de convergencia: los agentes parecen haber aprendido políticas relativamente estables, especialmente en el escenario sin comunicación.
 
+![Estabilidad del comportamiento](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_policy_stability.png)
+
 #### 7.1.8. Recompensas en entrenamiento y evaluación
 
 Según los resultados obtenidos, la comunicación de observaciones durante el entrenamiento obtiene las recompensas más elevadas, seguida de la comunicación de acciones durante la evaluación y el entrenamiento, lo cual frente a los resultados obtenidos cuando se han observado las métricas de convergencia se puede decir que se puede dar que el escenario que obtiene mejores recompensas no es necesariamente el que converge con mayor frecuencia o rapidez, demostrando así que conseguir una recompensa elevada y alcanzar un equilibrio de Nash son objetivos diferentes.
 
 En el dilema del prisionero, por ejemplo, la cooperación mutua (C,C) proporciona una recompensa de 3 a cada agente, mientras que el equilibrio (D,D) proporciona solamente 1 a cada uno, pero como se ha visto en la gráfica de distribución de perfiles, el escenario de comunicación de observaciones ha sido el que ha probamos un mayor número de veces con aquellas acciones que dan lugar a recompensas asimétricas.
 
+![Recompensas en entrenamiento y evaluación](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_rewards.png)
 
 ### 7.2. Caza del ciervo
 
