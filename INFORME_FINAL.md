@@ -459,6 +459,8 @@ Los resultados muestran que los agentes seleccionan la liebre (H) con mayor frec
 
 Estos resultados indican que la comunicación de observaciones modifica considerablemente las preferencias individuales de los agentes y, a diferencia del dilema del prisionero, donde la comunicación aumenta la cooperación pero mantiene la defección como acción claramente predominante, en la caza del ciervo el incremento de la selección de S es algo más acusado. Una posible interpretación es que compartir información adicional favorece que los agentes asuman un mayor riesgo para intentar conseguir una recompensa conjunta superior, pero hay que tener en cuenta que aunque la frecuencia de selección de la S sea mayor entre los agentes, no tiene porque coincidir con que coincidan ambos haciendo la misma selección en la ronda, por lo que, igual que se ha hecho en el análisis del juego anterior, para comprobar si existe una mejora real de la coordinación es necesario analizar la distribución de perfiles conjuntos.
 
+![Frecuencia de selección de acciones](results/baseline/stag_hunt/plots/stag_hunt_action_frequencies.png)
+
 ### 7.2.2. Evolución de la frecuencia de selección de acciones
 
 En los tres escenarios, con y sin comunicación, se observa un cambio rápido durante las primeras rondas, caracterizado por un aumento de la selección de liebre (H) y una disminución de la selección de ciervo (S). Comparando los escenarios, se aprecia que el aprendizaje sin comunicación y la comunicación de acciones presentan comportamientos similares, ya que la frecuencia de selección de liebre se mantiene generalmente alrededor del 90 %, mientras que la selección de ciervo permanece en valores considerablemente inferiores.
@@ -467,17 +469,25 @@ Por el contrario, en el escenario de comunicación de observaciones se observa u
 
 Estos resultados muestran que la comunicación de observaciones produce un comportamiento más favorable a la selección individual de ciervo que los otros dos escenarios, pero, debido a que el juego Stag Hunt presenta dos equilibrios de Nash, \((S,S)\) y \((H,H)\), las frecuencias individuales no permiten determinar por sí solas cuál de ellos alcanzan los agentes. Para ello es necesario analizar los perfiles de acción conjunta y las métricas de convergencia.
 
+![Evolución de la frecuencia de selección de acciones](results/baseline/stag_hunt/plots/stag_hunt_action_frequency_evolution.png)
+
 #### 7.2.3. Tasa de convergencia
 
 Observando la gráfica, se puede observar como los resultados vuelven a favorecer al escenario sin comunicación, destacando sobretodo la tasa de convergencia en el escenario de comunicación de observaciones, que es inferior  a los otros dos casos tanto respecto a la fase de entrenamiento como a la de evaluación. Esto, como en el juego del dilema del prisionero, sugiere que compartir información adicional no está facilitando necesariamente la convergencia de los agentes hacia un comportamiento estable. Además, la diferencia entre entrenamiento y evaluación vuelve a ser considerable, así que, como en el análisis de la gráfica del juego anterior, podría relacionarse con la eliminación de la exploración durante la evaluación, que permite observar las políticas aprendidas sin introducir nuevas acciones exploratorias.
+
+![Tasa de convergencia](results/baseline/stag_hunt/plots/stag_hunt_convergence.png)
 
 #### 7.2.4. Tiempo medio de convergencia
 
 El escenario sin comunicación vuelve a presentar el menor tiempo de convergencia, pero seguido muy de cerca por los otros dos escenarios con comunicación. Se repite, por tanto, el patrón observado en el dilema del prisionero, en el que la comunicación no parece acelerar la convergencia de los agentes y, en particular, compartir observaciones parece dificultar ligeramente el aprendizaje. Y, al igual que el otro juego, los tiempos de evaluación son prácticamente inmediatos, lo que parece seguir indicando que las políticas aprendidas durante el entrenamiento mantienen un comportamiento estable desde las primeras rondas de evaluación, según el criterio utilizado.
 
+![Tiempo medio de convergencia](results/baseline/stag_hunt/plots/stag_hunt_convergence_time.png)
+
 #### 7.2.5. Distribución de perfiles de acción conjunta
 
 La distribución de perfiles conjuntos muestra una diferencia clara entre (H,H) y el resto de combinaciones en todas las situaciones. Analizando cada uno de los escenarios, empezando con el que no hay comunicación entre los agentes se observa como hay una pequeña parte que los agentes han seleccionado respuestas asimétricas (H, S) y (S, H) y una mayor frecuencia que ha seleccionado (S, S), siempre mucho menor que (H, H). También se puede ver como el comportamiento es similar al juego del dilema del prisionero en el sentido en el que en la fase de evaluacion, en el escenario sin comunicación, se reduce la selección de acciones a (H, H) y (S, S), nunca llegan a no coincidir, lo que parece que sugiere que la comunicación de acciones no parece favorecer especialmente la coordinación hacia el equilibrio más eficiente. En el siguiente de los escenarios, la comunicación de acciones, se puede ver que el comportamiento es muy parecido al primero, tanto el aumento de (H, H) en fase de evaluación con respecto a la fase de entrenamiento como que la proporción del resto de perfil de acciones de mucho más baja comparada con la frecuencia de (H, H). En la última casuística de escenario, la comunicación de observaciones, de nuevo, vuelve a pasar un comportamiento parecido al del caso del juego anterior, hay un aumento de selección del perfil de acción (S, S), es decir, aumenta la frecuencia con la que los agentes son capaces de ponerse de acuerdo para elegir el ciervo ambos y, por lo tanto, parece que la comunicación de observaciones facilita parcialmente la coordinación hacia el equilibrio de Nash más eficiente de la caza del ciervo ya que la proporción de este perfil se mantiene constante durante la evaluación aunque se haya desactivado la opción de exploración de los agentes. Por lo tanto, a pesar de que (H,H) sigue siendo el perfil predominante, aumenta considerablemente la frecuencia de (S,S), que representa el equilibrio con mayor recompensa para ambos agentes.
+
+![Distribución de perfiles de acción conjunta](results/baseline/stag_hunt/plots/stag_hunt_joint_action_distribution.png)
 
 #### 7.2.6. Frecuencia de selección de los equilibrios de Nash
 
@@ -488,15 +498,21 @@ Como el juego que se está estudiando ahora mismo, la caza del ciervo, presenta 
 
 Como se puede ver en la gráfica de resultados, los agentes seleccionan con mayor frecuencia el equilibrio de la liebre que el del ciervo, lo cual es coherente con la tendencia observada en la frecuencia individual de acciones y refuerza la hipótesis de que los agentes priorizan la seguridad frente a la recompensa potencialmente mayor. Además, como ha sido comentado en la subsección anterior, en esta gráfica se puede seguir apreciando como la  comunicación de observaciones aumenta la selección individual del ciervo con respecto a las otras dos situaciones.
 
+![Frecuencia de selección del equilibrio de Nash](results/baseline/stag_hunt/plots/stag_hunt_nash_equilibria.png)
+
 #### 7.2.7. Estabilidad del comportamiento
 
 Los tres escenarios presentan valores de estabilidad casi iguales durante el entrenamiento puesto que la diferencia que hay entre ellos es de 0.005 entre la variación de sus frecuencias de acción. Mientras tanto, en el caso de la fase de evaluación, los tres escenarios presentan una variación nula, lo que indica que las frecuencias de selección de acciones permanecen iguales entre las ventanas comparadas y, por lo tanto, aunque los agentes no siempre alcanzan el mismo equilibrio de Nash, sus políticas pueden llegar a ser muy estables. Es decir, un comportamiento estable no tiene por qué corresponder al equilibrio más eficiente del juego, que es este caso sería que ambos cazaran el ciervo, sino que puede estabilizarse alrededor de otro equilibrio, no tan lucrativo, en este caso seria el equilibrio de la liebre.
+
+![Estabilidad del comportamiento](results/baseline/stag_hunt/plots/stag_hunt_policy_stability.png)
 
 #### 7.2.8. Recompensas en entrenamiento y evaluación
 
 Según los resultados obtenidos, la comunicación de observaciones durante la evaluación consigue la mayor recompensa media, aunque presenta una desviación considerable, seguido de la comunicación de observaciones durante el entrenamiento. Los escenarios sin comunicación quedan por debajo, mientras que la comunicación de acciones presenta recompensas similares durante entrenamiento y evaluación.
 
 Este resultado vuelve a mostrar que la comunicación de observaciones puede tener efectos diferentes dependiendo del indicador utilizado, en el caso de la tasa y tiempo de convergencia no suele sobresalir pero, como se ha podido observar en las gráficas de frecuencia de selección de perfiles o el análisis de que equilibrios de Nash se alcanzan y con qué frecuencia, al subir la proporción de (S, S) consigue obtener recompensas medias más elevadas.
+
+![Recompensas en entrenamiento y evaluación](results/baseline/stag_hunt/plots/stag_hunt_rewards.png)
 
 ## 8. Conclusiones
 
