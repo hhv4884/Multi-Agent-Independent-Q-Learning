@@ -427,7 +427,7 @@ Y, en el otro caso de comunicación, la primera gráfica que se ha observado en 
 
 Por lo tanto, estas distribuciones muestran que la comunicación modifica las frecuencias de las acciones individuales, pero sus efectos sobre la coordinación hacia (C,C) son más limitados ya que la cooperación individual no implica necesariamente coordinación entre agentes.
 
-![Distribución de perfiles de acción conjunta](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_join_action_distribution.png)
+![Distribución de perfiles de acción conjunta](results/baseline/prisoners_dilemma/plots/prisoners_dilemma_joint_action_distribution.png)
 
 #### 7.1.6. Frecuencia de selección del equilibrio de Nash
 
