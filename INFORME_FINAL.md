@@ -388,6 +388,8 @@ Los resultados muestran que en los tres escenarios predomina la selección de la
 
 Estos resultados son coherentes con la estructura del dilema del prisionero, en el que la defección constituye una estrategia dominante y (D,D) es el único equilibrio de Nash. Sin embargo, la comunicación parece reducir ligeramente la tendencia individual a desertar y aumentar levemente la tendencia a la cooperación pero de manera tan leve que no consigue cambiar la acción predominante.
 
+![Frecuencia de selección de acciones](results/baseline/prisioners_dilemma/plots/prisioners_dilemma_action_frecuencies.png)
+
 ### 7.1.2. Evolución de la frecuencia de selección de acciones
 
 En los tres escenarios de comunicación se observa un incremento rápido de la frecuencia de defección durante las primeras rondas, que alcanza valores superiores al 85-90 % y que se mantiene como la predominan durante el resto del entrenamiento. Se puede ver como en los casos de aprendizaje sin comunicación y comunicación de acciones presentan comportamientos similares, con frecuencias de defección generalmente próximas al 90-95 % y una selección reducida de la cooperación. En cambio, el segundo caso de comunicación, el escenario de comunicación de observaciones presenta una frecuencia de cooperación más elevada, que durante buena parte del entrenamiento se sitúa aproximadamente entre el 10 % y el 20 %.
